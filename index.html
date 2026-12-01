@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GymBro — Sinung · Awal · Rudi</title>
+  <title>GymBro — Sinung · Awal · Rudi · Crespo</title>
   <link
     href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap"
     rel="stylesheet" />
@@ -550,11 +550,17 @@
 
     .user-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 20px;
-      max-width: 960px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0 24px 80px;
+    }
+
+    @media (max-width: 1068px) and (min-width: 560px) {
+      .user-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     .user-card {
@@ -1525,7 +1531,7 @@
     <div class="home-hero">
       <p class="hero-eyebrow">4 Days · 12 Weeks · Zero Excuses</p>
       <h1 class="hero-title">GYMBRO</h1>
-      <p class="hero-sub">Program Fat Loss + Muscle Building khusus untuk Sinung, Awal, dan Rudi. Track progress
+      <p class="hero-sub">Program Fat Loss + Muscle Building khusus untuk Sinung, Awal, Rudi, dan Crespo. Track progress
         angkatan setiap minggu.</p>
       <div class="hero-badges">
         <span class="badge badge-red">🔥 4x / Minggu</span>
@@ -1533,55 +1539,7 @@
         <span class="badge badge-green">📈 12 Minggu</span>
       </div>
     </div>
-    <div class="user-grid">
-      <div class="user-card" style="--accent:var(--red);--avatar-bg:rgba(255,45,85,.15)"
-        onclick="openTracker('Sinung','🦁','var(--red)','rgba(255,45,85,.15)')">
-        <div class="user-avatar">🦁</div>
-        <div class="user-name">SINUNG</div>
-        <div class="user-role">Fat Loss + Muscle Builder</div>
-        <div class="user-stats">
-          <div class="user-stat"><span class="user-stat-val" id="stat-Sinung-weeks"
-              style="color:var(--red)">0</span><span class="user-stat-lbl">Minggu</span></div>
-          <div class="user-stat"><span class="user-stat-val" id="stat-Sinung-sessions"
-              style="color:var(--red)">0</span><span class="user-stat-lbl">Sesi</span></div>
-          <div class="user-stat"><span class="user-stat-val" id="stat-Sinung-wb" style="color:var(--red)">—</span><span
-              class="user-stat-lbl">BB (kg)</span></div>
-        </div>
-        <button class="user-cta" style="background:var(--red)">BUKA TRACKER →</button>
-      </div>
-
-      <div class="user-card" style="--accent:var(--blue);--avatar-bg:rgba(79,195,247,.15)"
-        onclick="openTracker('Awal','🐺','var(--blue)','rgba(79,195,247,.15)')">
-        <div class="user-avatar">🐺</div>
-        <div class="user-name">AWAL</div>
-        <div class="user-role">Fat Loss + Muscle Builder</div>
-        <div class="user-stats">
-          <div class="user-stat"><span class="user-stat-val" id="stat-Awal-weeks"
-              style="color:var(--blue)">0</span><span class="user-stat-lbl">Minggu</span></div>
-          <div class="user-stat"><span class="user-stat-val" id="stat-Awal-sessions"
-              style="color:var(--blue)">0</span><span class="user-stat-lbl">Sesi</span></div>
-          <div class="user-stat"><span class="user-stat-val" id="stat-Awal-wb" style="color:var(--blue)">—</span><span
-              class="user-stat-lbl">BB (kg)</span></div>
-        </div>
-        <button class="user-cta" style="background:var(--blue);color:#000">BUKA TRACKER →</button>
-      </div>
-
-      <div class="user-card" style="--accent:var(--green);--avatar-bg:rgba(0,230,118,.15)"
-        onclick="openTracker('Rudi','🐉','var(--green)','rgba(0,230,118,.15)')">
-        <div class="user-avatar">🐉</div>
-        <div class="user-name">RUDI</div>
-        <div class="user-role">Fat Loss + Muscle Builder</div>
-        <div class="user-stats">
-          <div class="user-stat"><span class="user-stat-val" id="stat-Rudi-weeks"
-              style="color:var(--green)">0</span><span class="user-stat-lbl">Minggu</span></div>
-          <div class="user-stat"><span class="user-stat-val" id="stat-Rudi-sessions"
-              style="color:var(--green)">0</span><span class="user-stat-lbl">Sesi</span></div>
-          <div class="user-stat"><span class="user-stat-val" id="stat-Rudi-wb" style="color:var(--green)">—</span><span
-              class="user-stat-lbl">BB (kg)</span></div>
-        </div>
-        <button class="user-cta" style="background:var(--green);color:#000">BUKA TRACKER →</button>
-      </div>
-    </div>
+    <div class="user-grid" id="user-grid"></div>
   </div>
 
   <div id="page-program" class="page">
@@ -1883,8 +1841,14 @@
     };
 
     // ============================================================
-    // STATE & CACHE
+    // DATA MEMBER & STATE
     // ============================================================
+    const MEMBERS = [
+      { name: 'Sinung', avatar: '🦁', accent: 'var(--red)', hex: '#ff2d55', avatarBg: 'rgba(255,45,85,.15)' },
+      { name: 'Awal', avatar: '🐺', accent: 'var(--blue)', hex: '#4fc3f7', avatarBg: 'rgba(79,195,247,.15)' },
+      { name: 'Rudi', avatar: '🐉', accent: 'var(--green)', hex: '#00e676', avatarBg: 'rgba(0,230,118,.15)' },
+      { name: 'Crespo', avatar: '🦅', accent: 'var(--purple)', hex: '#b388ff', avatarBg: 'rgba(179,136,255,.15)' }
+    ];
     let currentUser = null;
     let currentAccent = 'var(--red)';
     let progressChart = null;
@@ -2871,10 +2835,10 @@
       const weekSelect = document.getElementById('week-select');
       if (!weekSelect) return;
       const week = parseInt(weekSelect.value);
-      
+
       // Update labels dan value BB/Pinggang secara dinamis
       buildBodyStatInputs();
-      
+
       showSkeletonInTracker();
       await loadWeekData(week);
       hideSkeletonInTracker();
@@ -3162,8 +3126,31 @@
       reader.onerror = error => reject(error);
     });
 
+    /** Render kartu seluruh member pada halaman Home dari konfigurasi MEMBERS. */
+    function buildUserCards() {
+      const grid = document.getElementById('user-grid');
+      if (!grid) return;
+      grid.innerHTML = MEMBERS.map(m => `
+        <div class="user-card" style="--accent:${m.accent};--avatar-bg:${m.avatarBg}"
+          onclick="openTracker('${m.name}','${m.avatar}','${m.accent}','${m.avatarBg}')">
+          <div class="user-avatar">${m.avatar}</div>
+          <div class="user-name">${m.name.toUpperCase()}</div>
+          <div class="user-role">Fat Loss + Muscle Builder</div>
+          <div class="user-stats">
+            <div class="user-stat"><span class="user-stat-val" id="stat-${m.name}-weeks"
+                style="color:${m.accent}">0</span><span class="user-stat-lbl">Minggu</span></div>
+            <div class="user-stat"><span class="user-stat-val" id="stat-${m.name}-sessions"
+                style="color:${m.accent}">0</span><span class="user-stat-lbl">Sesi</span></div>
+            <div class="user-stat"><span class="user-stat-val" id="stat-${m.name}-wb" style="color:${m.accent}">—</span><span
+                class="user-stat-lbl">BB (kg)</span></div>
+          </div>
+          <button class="user-cta" style="background:${m.accent};color:#000">BUKA TRACKER →</button>
+        </div>
+      `).join('');
+    }
+
     function updateHomeStats() {
-      ['Sinung', 'Awal', 'Rudi'].forEach(name => {
+      MEMBERS.forEach(({ name }) => {
         let sessions = 0, maxWeek = 0;
         for (let w = 1; w <= 12; w++) {
           let hasData = false;
@@ -3175,9 +3162,12 @@
           if (hasData) { sessions += 4; maxWeek = w; }
         }
         const bb = localStorage.getItem(`${name}-bb-w${maxWeek}`) || '—';
-        document.getElementById(`stat-${name}-weeks`).textContent = maxWeek;
-        document.getElementById(`stat-${name}-sessions`).textContent = sessions;
-        document.getElementById(`stat-${name}-wb`).textContent = bb !== '—' ? parseFloat(bb).toFixed(1) : '—';
+        const weeksEl = document.getElementById(`stat-${name}-weeks`);
+        const sessionsEl = document.getElementById(`stat-${name}-sessions`);
+        const wbEl = document.getElementById(`stat-${name}-wb`);
+        if (weeksEl) weeksEl.textContent = maxWeek;
+        if (sessionsEl) sessionsEl.textContent = sessions;
+        if (wbEl) wbEl.textContent = bb !== '—' ? parseFloat(bb).toFixed(1) : '—';
       });
     }
 
@@ -3185,7 +3175,7 @@
       const ctx = document.getElementById('progress-chart');
       if (progressChart) progressChart.destroy();
       const labels = Array.from({ length: 12 }, (_, i) => `W${i + 1}`);
-      const accentHex = { 'var(--red)': '#ff2d55', 'var(--blue)': '#4fc3f7', 'var(--green)': '#00e676' }[currentAccent] || '#ff2d55';
+      const accentHex = MEMBERS.find(m => m.accent === currentAccent)?.hex || '#ff2d55';
 
       function getVal(type, week, di, ei) {
         const cached = weekCache[`${currentUser}_${week}`];
@@ -3241,14 +3231,14 @@
     // ============================================================
     // PREFETCH
     // ============================================================
-    let prefetchPromise = null;
-    let prefetchDone = false;
+    const prefetchPromises = {};
+    const prefetchedUsers = new Set();
 
     async function prefetchAllWeeksBatch(user) {
-      if (prefetchDone) return;
-      if (prefetchPromise) return prefetchPromise;
+      if (prefetchedUsers.has(user)) return;
+      if (prefetchPromises[user]) return prefetchPromises[user];
 
-      prefetchPromise = (async () => {
+      prefetchPromises[user] = (async () => {
         console.log(`🔄 Prefetch batch untuk ${user} dimulai...`);
         const startTime = performance.now();
         const weeksToFetch = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
@@ -3285,10 +3275,10 @@
         }
         const endTime = performance.now();
         console.log(`🎉 Prefetch selesai! Sukses: ${successCount}, Gagal: ${failCount} dalam ${(endTime - startTime).toFixed(0)} ms`);
-        prefetchDone = true;
-        prefetchPromise = null;
+        prefetchedUsers.add(user);
+        delete prefetchPromises[user];
       })();
-      return prefetchPromise;
+      return prefetchPromises[user];
     }
 
     function showSkeletonInTracker() {
@@ -3350,7 +3340,7 @@
       }
       document.getElementById('tr-avatar').textContent = avatar;
       document.getElementById('tr-avatar').style.background = avatarBg;
-      document.getElementById('tr-avatar').style.borderColor = accent.replace('var(', '').replace(')', '');
+      document.getElementById('tr-avatar').style.borderColor = accent;
       document.getElementById('tr-name').textContent = name.toUpperCase();
       document.getElementById('tr-name').style.color = accent;
 
@@ -3363,18 +3353,28 @@
       buildBodyStatInputs();
       showSkeletonInTracker();
 
-      await fetchBodyStats();
+      try {
+        await fetchBodyStats();
+      } catch (e) {
+        console.warn('Gagal fetch body stats:', e);
+      }
       displayQrCode(name);
 
-      const startTime = performance.now();
-      const week1Data = await fetchWeekFromSheets(currentUser, 1);
-      const endTime = performance.now();
-      console.log(`✅ Week 1 loaded dalam ${(endTime - startTime).toFixed(0)} ms`);
-      populateWeekData(1, week1Data);
-      hideSkeletonInTracker();
+      try {
+        const startTime = performance.now();
+        const week1Data = await fetchWeekFromSheets(currentUser, 1);
+        const endTime = performance.now();
+        console.log(`✅ Week 1 loaded dalam ${(endTime - startTime).toFixed(0)} ms`);
+        populateWeekData(1, week1Data);
+      } catch (e) {
+        console.error('❌ Load week 1 failed:', e);
+        showToast('Gagal load data: ' + e.message, 'error');
+      } finally {
+        hideSkeletonInTracker();
+      }
       buildChart();
       document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-      fetchVideoUrls();
+      fetchVideoUrls().catch(e => console.warn('Gagal fetch video URLs:', e));
       prefetchAllWeeksBatch(currentUser);
     }
 
@@ -3385,6 +3385,7 @@
     }
 
     // Inisialisasi
+    buildUserCards();
     buildProgram();
     updateHomeStats();
 
@@ -3393,7 +3394,7 @@
       if (isWarmedUp) return;
       try {
         console.log('🔥 Warming up Apps Script...');
-        await fetchWeekFromSheets('Sinung', 1);
+        await fetchWeekFromSheets(MEMBERS[0].name, 1);
         isWarmedUp = true;
         console.log('✅ Apps Script warmed up!');
       } catch (e) {
